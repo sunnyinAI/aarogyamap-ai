@@ -16,6 +16,7 @@ import {
 import { SearchResult, VerificationResult } from "@/lib/types";
 import TrustScoreBadge from "./TrustScoreBadge";
 import EvidenceTrail from "./EvidenceTrail";
+import ReferralDecisionBadge from "./ReferralDecisionBadge";
 
 interface FacilityDetailModalProps {
   result: SearchResult | null;
@@ -331,6 +332,11 @@ export default function FacilityDetailModal({
 
           {activeTab === "recommendation" && (
             <div className="space-y-4">
+              <div className="glass rounded-xl border border-cyan-500/20 p-4">
+                <div className="mb-2 text-xs font-semibold text-cyan-300">Safe-to-Refer Decision</div>
+                <ReferralDecisionBadge decision={result.referralDecision} />
+              </div>
+
               {(() => {
                 const rec = evidenceTrail[evidenceTrail.length - 1];
                 return (
@@ -348,6 +354,27 @@ export default function FacilityDetailModal({
                   </div>
                 );
               })()}
+
+              <div className="glass rounded-xl border border-white/5 p-4">
+                <div className="mb-2 text-xs font-semibold text-slate-300">
+                  Confidence / Data Quality
+                </div>
+                <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                  <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+                    <div className="text-slate-500">Confidence range</div>
+                    <div className="mt-1 text-slate-100">
+                      {result.confidencePanel.range}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+                    <div className="text-slate-500">Data quality</div>
+                    <div className="mt-1 text-slate-100">
+                      {result.confidencePanel.dataQuality}
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs text-slate-300">{result.confidencePanel.reason}</p>
+              </div>
 
               <div className="glass rounded-xl p-4 border border-white/5">
                 <div className="text-xs font-semibold text-slate-400 mb-3">Quick Summary</div>

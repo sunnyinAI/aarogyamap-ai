@@ -10,6 +10,7 @@ import {
 import { SearchResult } from "@/lib/types";
 import TrustScoreBadge from "./TrustScoreBadge";
 import { motion } from "framer-motion";
+import ReferralDecisionBadge from "./ReferralDecisionBadge";
 
 interface FacilityCardProps {
   result: SearchResult;
@@ -69,6 +70,15 @@ export default function FacilityCard({
         </div>
         <TrustScoreBadge trust={trust} size="sm" />
       </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <ReferralDecisionBadge decision={result.referralDecision} />
+        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-slate-300">
+          Confidence {result.confidencePanel.range}
+        </span>
+        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-slate-400">
+          Data quality: {result.confidencePanel.dataQuality}
+        </span>
+      </div>
 
       {/* Matched capabilities */}
       {matchedCapabilities.length > 0 && (
@@ -123,6 +133,12 @@ export default function FacilityCard({
           ))}
         </div>
       )}
+      {result.ruleValidation.flaggedCount > 0 && (
+        <div className="mt-2 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+          Medical rule validator flagged {result.ruleValidation.flaggedCount} operational contradiction
+          {result.ruleValidation.flaggedCount > 1 ? "s" : ""}.
+        </div>
+      )}
 
       {/* Evidence snippet */}
       {evidenceTrail.length > 0 && (
@@ -133,7 +149,7 @@ export default function FacilityCard({
 
       <div className="mt-3 flex items-center justify-between">
         <span className="text-xs text-slate-600">
-          Rank score: {Math.round(result.rankScore)}
+          Verification rank: {Math.round(result.rankScore)}
         </span>
         <div className="flex items-center gap-2">
           <button
@@ -143,7 +159,7 @@ export default function FacilityCard({
             }}
             className="rounded-lg border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 text-xs font-medium text-violet-300 transition hover:border-violet-400/40 hover:text-violet-200"
           >
-            Why Ranked?
+            Why Verified?
           </button>
           <button
             onClick={(e) => {
@@ -152,7 +168,7 @@ export default function FacilityCard({
             }}
             className="flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
           >
-            View Audit Trail
+            View Verification Trace
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>

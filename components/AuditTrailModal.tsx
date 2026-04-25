@@ -72,8 +72,8 @@ export default function AuditTrailModal({ result, onClose }: AuditTrailModalProp
       <div className="relative w-full max-w-2xl rounded-3xl border border-cyan-500/20 bg-[#0d1426] shadow-2xl">
         <div className="flex items-start justify-between border-b border-white/10 p-5">
           <div>
-            <h3 className="text-lg font-semibold text-white">Audit Trail</h3>
-            <p className="mt-1 text-xs text-slate-400">Evidence-backed trust explainability</p>
+            <h3 className="text-lg font-semibold text-white">Verification Trace</h3>
+            <p className="mt-1 text-xs text-slate-400">Evidence-backed capability verification trail</p>
           </div>
           <button
             onClick={onClose}
@@ -165,6 +165,34 @@ export default function AuditTrailModal({ result, onClose }: AuditTrailModalProp
           <div className="glass rounded-2xl border border-white/5 p-4">
             <div className="mb-2 text-xs font-semibold text-slate-300">Evidence Summary</div>
             <p className="text-xs leading-relaxed text-slate-300">{buildEvidenceSummary(result)}</p>
+          </div>
+
+          <div className="glass rounded-2xl border border-white/5 p-4">
+            <div className="mb-2 text-xs font-semibold text-slate-300">Verification Trace</div>
+            <div className="space-y-2">
+              {result.verificationTrace.map((entry) => (
+                <div
+                  key={entry.step}
+                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-slate-200">{entry.step}</span>
+                    <span
+                      className={`text-[10px] uppercase ${
+                        entry.status === "done"
+                          ? "text-emerald-300"
+                          : entry.status === "warning"
+                          ? "text-amber-300"
+                          : "text-red-300"
+                      }`}
+                    >
+                      {entry.status}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-400">{entry.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

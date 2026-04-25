@@ -13,6 +13,9 @@ import WhyRankedModal from "@/components/WhyRankedModal";
 import IndiaMap from "@/components/IndiaMap";
 import DesertStats from "@/components/DesertStats";
 import QueryInterpreter from "@/components/QueryInterpreter";
+import KeywordComparison from "@/components/KeywordComparison";
+import VerificationBenchmarkPanel from "@/components/VerificationBenchmarkPanel";
+import DesertSeverityPanel from "@/components/DesertSeverityPanel";
 import DesertDashboard from "@/components/DesertDashboard";
 import SystemArchitecture from "@/components/SystemArchitecture";
 import UploadDataset from "@/components/UploadDataset";
@@ -225,6 +228,9 @@ export default function Home() {
           </section>
         )}
 
+        <KeywordComparison response={searchResponse} />
+        <VerificationBenchmarkPanel />
+
         {/* Phase 2: Map + Desert Intelligence */}
         <section
           ref={desertRef}
@@ -242,6 +248,7 @@ export default function Home() {
             <DesertStats />
           </div>
         </section>
+        <DesertSeverityPanel />
 
         {/* Existing deep-dive desert dashboard */}
         <div>

@@ -47,6 +47,39 @@ export interface SearchResult {
   trust: TrustScore;
   rankScore: number;
   evidenceTrail: EvidenceStep[];
+  referralDecision: ReferralDecision;
+  confidencePanel: ConfidencePanel;
+  ruleValidation: RuleValidationResult;
+  verificationTrace: VerificationTraceStep[];
+}
+
+export type ReferralDecision =
+  | "Safe to Refer"
+  | "Call Before Referral"
+  | "Do Not Refer Without Verification"
+  | "Capability Desert / No Reliable Facility Found";
+
+export interface ConfidencePanel {
+  range: string;
+  dataQuality: "High" | "Medium" | "Low";
+  reason: string;
+}
+
+export interface RuleValidationIssue {
+  capability: string;
+  missingSupports: string[];
+  message: string;
+}
+
+export interface RuleValidationResult {
+  issues: RuleValidationIssue[];
+  flaggedCount: number;
+}
+
+export interface VerificationTraceStep {
+  step: string;
+  detail: string;
+  status: "done" | "warning" | "error";
 }
 
 export interface ParsedQuery {

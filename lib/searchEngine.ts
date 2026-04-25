@@ -2,6 +2,13 @@ import { FacilityRecord, SearchResult, ParsedQuery, SearchFilters } from "./type
 import { extractCapabilities, getPresentCapabilities } from "./capabilityExtractor";
 import { computeTrustScore } from "./trustScorer";
 import { buildEvidenceTrail } from "./evidence";
+import {
+  applyRuleValidationToTrust,
+  buildConfidencePanel,
+  buildVerificationTrace,
+  computeReferralDecision,
+  validateMedicalRules,
+} from "./medicalRuleValidator";
 import SAMPLE_FACILITIES from "./sampleData";
 
 let facilityStore: FacilityRecord[] = [...SAMPLE_FACILITIES];
@@ -102,12 +109,14 @@ export function search(
   for (const facility of facilities) {
     const extractedCapabilities = extractCapabilities(facility);
     const presentCaps = getPresentCapabilities(extractedCapabilities);
-    const trust = computeTrustScore(
+    const baseTrust = computeTrustScore(
       extractedCapabilities,
       facility.notes,
       facility.staffNotes,
       facility.equipmentLog
     );
+    const ruleValidation = validateMedicalRules(extractedCapabilities, facility);
+    const trust = applyRuleValidationToTrust(baseTrust, ruleValidation);
 
     if (filters?.minTrustScore && trust.score < filters.minTrustScore) {
       continue;
@@ -147,6 +156,22 @@ export function search(
       matched,
       missing
     );
+    const referralDecision = computeReferralDecision({
+      trust,
+      missingCapabilities: missing,
+      validation: ruleValidation,
+      requestedCapabilities: query.requestedCapabilities,
+    });
+    const confidencePanel = buildConfidencePanel({
+      caps: extractedCapabilities,
+      trust,
+      validation: ruleValidation,
+    });
+    const verificationTrace = buildVerificationTrace({
+      validation: ruleValidation,
+      trust,
+      decision: referralDecision,
+    });
 
     results.push({
       facility,
@@ -156,6 +181,10 @@ export function search(
       trust,
       rankScore,
       evidenceTrail,
+      referralDecision,
+      confidencePanel,
+      ruleValidation,
+      verificationTrace,
     });
   }
 
